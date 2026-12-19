@@ -1,0 +1,9 @@
+data/
+*.mp4
+*.wav
+*.zip
+*.safetensors
+*.bin
+.env
+kaggle.json
+.ipynb_checkpoints/

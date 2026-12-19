@@ -1,98 +1,22 @@
-# 🎥 Video & Lecture Summarization  
+# Video & Lecture Summarization | Whisper + TinyLlama + LoRA
 
-An AI-powered video and lecture summarization pipeline built in Google Colab.  
-The system converts long lecture or informational videos into concise, structured summaries using speech recognition and transformer-based NLP models.
+Academic internship project exploring speech transcription, long-video preprocessing and transformer-based abstractive summarization. The included notebook contains the actual Whisper and TinyLlama/LoRA experiments.
 
----
+## Project notebook
+[whisper_tinyllama_lora.ipynb](whisper_tinyllama_lora.ipynb) — sanitized source with outputs and credentials removed.
 
-## ✨ Features  
+## Workflow
+1. Extract audio from a local video using FFmpeg/FFprobe.
+2. Convert audio into chunks and use voice-activity heuristics to reduce silence.
+3. Transcribe speech using Whisper.
+4. Prepare transcript-summary pairs and fine-tune a language model using LoRA.
+5. Load the TinyLlama adapter and generate summaries; the notebook also contains an optional Gradio demo.
 
-- **Audio Extraction** – Extracts audio from video using MoviePy / FFmpeg  
-- **Speech-to-Text** – Converts speech into text using OpenAI Whisper  
-- **Abstractive Summarization** – Generates natural summaries using BART / T5  
-- **Long Video Support** – Handles large transcripts using chunk processing  
-- **Cloud-Based Execution** – Runs efficiently on Google Colab (GPU supported)  
-- **Exportable Output** – Saves generated summaries as text files  
+## Setup
+Use Google Colab or a compatible GPU-enabled Python environment. Install the dependencies described in the notebook (PyTorch, OpenAI Whisper, SoundFile, Transformers, PEFT, datasets, accelerate, Gradio, optional bitsandbytes). FFmpeg and FFprobe must be installed. Set the original /content paths to your authorized videos, transcripts and LoRA adapter directory; data and model weights are not included. Use secure runtime credentials only if Hugging Face authentication is required.
 
----
+## Running the experiments
+The notebook retains separate sections for GUI inference, batch transcription, model fine-tuning and video inference. Execute one workflow with its required setup, rather than running every alternative from top to bottom. The TVSum50-related dataset and adapter are not redistributed.
 
-## 📦 Installation (Google Colab)
-
-Run in a Colab cell:
-
-```bash
-pip install -q torch transformers sentencepiece
-pip install -q moviepy openai-whisper ffmpeg-python
-pip install -q numpy pandas matplotlib
-```
-
-Enable GPU:
-```
-Runtime → Change runtime type → GPU
-```
-
----
-
-## 🚀 Usage  
-
-1. Upload your video file in Colab  
-2. Run all cells sequentially  
-3. The pipeline will:
-   - Extract audio  
-   - Transcribe speech  
-   - Generate summary  
-4. Final summary is displayed and saved  
-
----
-
-## 🛠 How It Works  
-
-1. **Video Input** – User provides lecture video  
-2. **Audio Extraction** – Separate audio track  
-3. **Speech Recognition** – Whisper generates transcript  
-4. **Text Cleaning** – Preprocessing & formatting  
-5. **Summarization** – Transformer model generates summary  
-6. **Output Generation** – Summary saved & displayed  
-
----
-
-## ⚙ Configuration  
-
-Inside the configuration cell:
-
-```python
-MAX_INPUT_LENGTH = 1024
-MAX_SUMMARY_LENGTH = 150
-MIN_SUMMARY_LENGTH = 50
-MODEL_NAME = "facebook/bart-large-cnn"
-
-WHISPER_MODEL = "base"  # tiny / base / small / medium / large
-```
-
----
-
-## 🧠 Technologies Used  
-
-- Python  
-- PyTorch  
-- Hugging Face Transformers  
-- OpenAI Whisper  
-- MoviePy / FFmpeg  
-- NumPy / Pandas  
-- Google Colab  
-
----
-
-## 🎯 Capabilities  
-
-- Summarizes long lecture videos  
-- Produces natural language summaries  
-- Reduces content review time  
-- Scalable and extendable for multilingual support  
-
----
-
-## 📜 License  
-
-For educational and research purposes.  
-Follow the respective licenses of Whisper and Hugging Face models.
+## Limitations
+Summary quality depends on transcription accuracy, context limits and the data used for fine-tuning. There is no guaranteed factual accuracy; longer content can lose important details. No reproducible benchmark result is claimed. The repository is an academic prototype and has not been rerun with the original dataset in this publication pass.
